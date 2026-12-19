@@ -32,6 +32,11 @@ def validate(text: str) -> None:
     for number, line in enumerate(lines, start=1):
         if not re.match(rf"^{number}\.\s+\S", line):
             raise ValueError(f"step {number} is not numbered correctly: {line!r}")
+    # Judge criteria guardrails: no scraping the base, keep grains separate.
+    lowered = text.lower()
+    for phrase in ("never scrape", "fluff gently", "absorb smell"):
+        if phrase not in lowered:
+            raise ValueError(f"entry lost a rescue detail: {phrase!r}")
 
 
 def main() -> int:
